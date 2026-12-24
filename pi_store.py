@@ -1696,7 +1696,7 @@ class StoreWindow(Gtk.ApplicationWindow):
     def page_piapps(self, arg):
         v = self._vbox()
         v.pack_start(label("Windows-style Pi apps", "page-title"), False, False, 0)
-        v.pack_start(label("Free and open source (MIT). Each one installs from its own GitHub repo and can be uninstalled any time.", "card-desc"), False, False, 0)
+        v.pack_start(label("Free for personal use. Each one installs from its own GitHub repo and can be uninstalled any time.", "card-desc"), False, False, 0)
         v.pack_start(self.grid([i for i in self.items if i.kind == "pi"], wide=True), False, False, 0)
         return v
 
@@ -1933,7 +1933,7 @@ class StoreWindow(Gtk.ApplicationWindow):
             if it.pkg:
                 threading.Thread(target=self._pkg_size, args=(it.pkg, detail_lb), daemon=True).start()
         else:
-            rows += [("Source code", f"github.com/{GH}/{it.key}"), ("License", "MIT"),
+            rows += [("Source code", f"github.com/{GH}/{it.key}"), ("License", "Personal use only"),
                      ("Installed version", it.version or ("installed" if it.installed else "--"))]
         for r, (k, val) in enumerate(rows):
             info.attach(label(k, "d-key"), 0, r, 1, 1)
